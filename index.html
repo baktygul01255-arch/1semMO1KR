@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Контрольная по математике</title>
+<style>
+:root{--bg:#f3f6fb;--surface:#ffffff;--ink:#16213e;--muted:#5b6782;--line:#d5dcea;--accent:#2b4fc0;--accent-soft:#e6ecfb;--ok:#157a43;--ok-soft:#e1f4e8;--bad:#b42318;--bad-soft:#fde7e5;--warn:#9a6400;--warn-soft:#fff3d6;--sel:#2b4fc0;--sel-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1f1f;--surface:#132b2b;--ink:#e6f4f1;--muted:#9fc0ba;--line:#2a4a48;--accent:#3cc5ad;--accent-soft:#183c38;--ok:#4ad98b;--ok-soft:#173a2a;--bad:#ff8a80;--bad-soft:#3d1f1d;--warn:#ffc65c;--warn-soft:#3a3018;--sel:#3cc5ad;--sel-ink:#06201c}}
+:root[data-theme="dark"]{--bg:#0c1f1f;--surface:#132b2b;--ink:#e6f4f1;--muted:#9fc0ba;--line:#2a4a48;--accent:#3cc5ad;--accent-soft:#183c38;--ok:#4ad98b;--ok-soft:#173a2a;--bad:#ff8a80;--bad-soft:#3d1f1d;--warn:#ffc65c;--warn-soft:#3a3018;--sel:#3cc5ad;--sel-ink:#06201c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+h1{font-size:1.45rem;line-height:1.25;margin:4px 0 6px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+label.f{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text],input[type=password],select,textarea{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;padding:13px 20px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;min-height:50px;touch-action:manipulation}
+:root[data-theme="dark"] .btn:not(.ghost){color:#06201c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#06201c}}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--sel-ink)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.15rem;padding:6px 12px;border-radius:10px;background:var(--accent-soft)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:8px}
+.grid button{font:inherit;font-weight:700;font-size:.9rem;padding:7px 0;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.grid button.done{background:var(--accent-soft);border-color:var(--accent)}
+.grid button.cur{outline:3px solid var(--accent);outline-offset:1px}
+.qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.qnum{font-weight:800;color:var(--accent)}
+.topic{font-size:.85rem;color:var(--muted)}
+.qtext{font-size:1.2rem;line-height:1.6;margin:10px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;font-size:1.1rem;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:56px}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--accent-soft);color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--sel);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .k{background:var(--sel);color:var(--sel-ink)}
+sup{font-size:.72em;line-height:0;position:relative;top:-.5em;vertical-align:baseline}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.big{font-size:2.4rem;font-weight:800;line-height:1.1}
+.status{padding:12px 14px;border-radius:12px;margin:10px 0;font-weight:600}
+.status.ok{background:var(--ok-soft);color:var(--ok)}
+.status.bad{background:var(--bad-soft);color:var(--bad)}
+.status.warn{background:var(--warn-soft);color:var(--warn)}
+table.res{border-collapse:collapse;width:100%;font-size:.95rem}
+table.res th,table.res td{border:1.5px solid var(--line);padding:7px 9px;text-align:center}
+table.res td:nth-child(2){text-align:left}
+.tw{overflow-x:auto}
+.y{color:var(--ok);font-weight:800}.n{color:var(--bad);font-weight:800}
+ol.steps{padding-left:1.2em;line-height:1.7}
+.hidden{display:none!important}
+.small{font-size:.9rem}
+.foot{text-align:center;margin-top:18px}
+.linkbtn{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(5,1fr)}.qtext{font-size:1.1rem}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px">
+    <div class="seg" id="langSw"><button data-l="ru">RU</button><button data-l="kz">KZ</button></div>
+    <div class="seg" id="themeSw"><button data-t="light">☀</button><button data-t="dark">☾</button></div>
+  </div>
+
+  <!-- старт -->
+  <section id="vStart">
+    <div class="card">
+      <div class="eyebrow" data-i="eyebrow"></div>
+      <h1 data-i="title"></h1>
+      <p class="muted" data-i="intro"></p>
+      <label class="f" for="fName" data-i="lName"></label><input type="text" id="fName" autocomplete="name">
+      <label class="f" for="fGroup" data-i="lGroup"></label><input type="text" id="fGroup">
+      <label class="f" for="fVar" data-i="lVar"></label>
+      <select id="fVar"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+      <div class="status warn hidden" id="startMsg"></div>
+      <button class="btn wide" id="bStart" style="margin-top:16px" data-i="start"></button>
+    </div>
+    <div class="card"><h2 data-i="rulesH"></h2><ol class="steps" id="rules"></ol></div>
+    <div class="foot"><button class="linkbtn" id="bTeacher" data-i="teacher"></button></div>
+  </section>
+
+  <!-- тест -->
+  <section id="vTest" class="hidden">
+    <div class="top">
+      <div class="row" style="justify-content:space-between">
+        <div class="small"><b id="tWho"></b> · <span id="tVar"></span></div>
+        <div class="timer" id="tTimer">45:00</div>
+      </div>
+      <div class="grid" id="tGrid"></div>
+    </div>
+    <div class="card">
+      <div class="qhead"><span class="qnum" id="qNum"></span><span class="topic" id="qTopic"></span></div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="nav"><button class="btn ghost" id="bPrev" data-i="prev"></button><button class="btn" id="bNext" data-i="next"></button></div>
+    </div>
+    <div class="status warn hidden" id="finWarn"></div>
+    <button class="btn wide ghost" id="bFinish" data-i="finish"></button>
+  </section>
+
+  <!-- результат -->
+  <section id="vRes" class="hidden">
+    <div class="card">
+      <div class="eyebrow" data-i="resEyebrow"></div>
+      <h1 id="rName"></h1>
+      <div class="row" style="gap:26px;margin:10px 0">
+        <div><div class="muted small" data-i="score"></div><div class="big" id="rScore"></div></div>
+        <div><div class="muted small" data-i="grade"></div><div class="big" id="rGrade"></div></div>
+        <div><div class="muted small" data-i="timeUsed"></div><div class="big" id="rTime" style="font-size:1.6rem"></div></div>
+      </div>
+      <div class="status hidden" id="sendMsg"></div>
+      <div style="display:grid;gap:10px;margin-top:6px">
+        <button class="btn wide" id="bSave">📄 <span data-i="save"></span></button>
+        <button class="btn wide ghost hidden" id="bShare">📤 <span data-i="share"></span></button>
+        <button class="btn wide ghost" id="bCopy">📋 <span data-i="copy"></span></button>
+      </div>
+      <ol class="steps small" id="howSend" style="margin-top:12px"></ol>
+    </div>
+    <div class="card"><h2 data-i="details"></h2><div class="tw"><table class="res" id="rTable"></table></div></div>
+    <div class="foot"><button class="linkbtn" id="bNew" data-i="newAttempt"></button></div>
+  </section>
+
+  <!-- преподаватель -->
+  <section id="vTeach" class="hidden">
+    <div class="card">
+      <h2 data-i="teacher"></h2>
+      <div id="tLogin"><label class="f" for="tPass" data-i="pass"></label><input type="password" id="tPass"><div class="status bad hidden" id="tPassMsg"></div><button class="btn" id="bLogin" style="margin-top:12px" data-i="login"></button></div>
+      <div id="tPanel" class="hidden">
+        <p class="small muted" data-i="keyNote"></p>
+        <div class="seg" id="keyVar"></div>
+        <div class="tw" style="margin-top:10px"><table class="res" id="keyTable"></table></div>
+        <h2 style="margin-top:18px" data-i="verifyH"></h2>
+        <p class="small muted" data-i="verifyNote"></p>
+        <label class="f" for="vName" data-i="lName"></label><input type="text" id="vName">
+        <label class="f" for="vGroup" data-i="lGroup"></label><input type="text" id="vGroup">
+        <label class="f" for="vLine" data-i="ansLine"></label><textarea id="vLine" rows="3"></textarea>
+        <button class="btn" id="bVerify" style="margin-top:12px" data-i="verify"></button>
+        <div id="vRes2"></div>
+        <div id="unlockBox" class="hidden" style="margin-top:16px"><button class="btn ghost" id="bUnlock" data-i="unlock"></button></div>
+      </div>
+      <div class="foot"><button class="linkbtn" id="bBack" data-i="back"></button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ================== настройки ================== */
+const DURATION_MIN=45, NQ=20, TEACHER_PASS='MO-2026', SALT='kr-mo-2026';
+const GRADE=p=>p>=85?5:p>=70?4:p>=50?3:2;
+let LANG='ru';try{const s=localStorage.getItem('kr-lang');if(s==='kz'||s==='ru')LANG=s;}catch(e){}
+const L=(r,k)=>LANG==='kz'?k:r;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LET=()=>['А','Б','В','Г'];
+
+/* ================== числа ================== */
+const neg=s=>String(s).replace(/^-/,'−');
+function nv(x){if(Math.abs(x-Math.round(x))<1e-9)return neg(String(Math.round(x)));for(let q=2;q<=1000;q++){const p=Math.round(x*q);if(Math.abs(p/q-x)<1e-9)return(p<0?'−':'')+Math.abs(p)+'/'+q;}return neg(String(Math.round(x*1000)/1000).replace('.',','));}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+const sup=(b,e)=>`${b}<sup>${e}</sup>`;
+function piF(p,q){const g=gcd(p,q);p/=g;q/=g;if(p===0)return'0';const s=p<0?'−':'';p=Math.abs(p);return s+(p===1?'':p)+'π'+(q===1?'':'/'+q);}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+let R=Math.random;const ri=(a,b)=>a+Math.floor(R()*(b-a+1));const pick=a=>a[Math.floor(R()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const iv=(lo,hi,cl,ch)=>`${cl?'[':'('}${lo===null?'−∞':nv(lo)}; ${hi===null?'+∞':nv(hi)}${ch?']':')'}`;
+
+/* ================== задания ================== */
+const TOP=()=>[L('Тригонометрия','Тригонометрия'),L('Степени и корни','Дәрежелер мен түбірлер'),L('Иррациональные уравнения и неравенства','Иррационал теңдеулер мен теңсіздіктер'),L('Показательная функция','Көрсеткіштік функция')];
+const Q=(q,a,w)=>({q,a,w});
+// тригонометрия
+const TV=[['sin30°',1/2],['cos60°',1/2],['sin90°',1],['cos0°',1],['tg45°',1],['ctg45°',1],['cos180°',-1],['sin270°',-1],['sin²45°',1/2],['cos²30°',3/4],['tg²60°',3],['ctg²30°',3],['sin²60°',3/4],['cos²45°',1/2],['tg30°·tg60°',1]];
+function t1(){let t;do{t=shuffle(TV).slice(0,3);}while(new Set(t.map(x=>x[0].slice(0,3))).size<2);const k=[ri(1,4),ri(1,4),ri(1,3)],s=[1,pick([1,-1]),pick([1,-1])];
+  const v=t.reduce((acc,x,i)=>acc+s[i]*k[i]*x[1],0);const txt=t.map((x,i)=>(i?(s[i]>0?' + ':' − '):'')+(k[i]>1?k[i]:'')+x[0]).join('');
+  return Q(L(`Вычислите: ${txt}`,`Есептеңіз: ${txt}`),nv(v),[nv(v+1),nv(v-1),nv(-v),nv(v*2),nv(v+0.5)]);}
+const DEG=[15,18,20,30,36,40,45,60,72,75,80,108,120,135,140,144,150,210,225,240,270,300,315,330];
+function t2(){const d=pick(DEG);const a=piF(d,180);return Q(L(`Переведите ${d}° в радианы.`,`${d}°-ты радианға айналдырыңыз.`),a,[piF(d,90),piF(d,360),piF(180-d,180),piF(d+30,180),piF(2*d,180)]);}
+const TR=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]];
+function t3(){const[a,b,c]=pick(TR);const q=pick([1,2,3,4]);const sx=q===1||q===2?1:-1,cx=q===1||q===4?1:-1;const giveSin=R()<.5;const ask=pick(['c','t']);
+  const sv=sx*a,cv=cx*b;const given=giveSin?`sin α = ${nv(sv/c)}`:`cos α = ${nv(cv/c)}`;const qn=[L('I','I'),L('II','II'),L('III','III'),L('IV','IV')][q-1];
+  let ans,w;if(ask==='c'){if(giveSin){ans=nv(cv/c);w=[nv(-cv/c),nv(sv/c),nv(-sv/c),nv(cv/a)];}else{ans=nv(sv/c);w=[nv(-sv/c),nv(cv/c),nv(-cv/c),nv(sv/b)];}}
+  else{ans=nv(sv/cv);w=[nv(-sv/cv),nv(cv/sv),nv(-cv/sv),nv(sv/c)];}
+  const what=ask==='t'?'tg α':(giveSin?'cos α':'sin α');
+  return Q(L(`Известно, что ${given} и α — угол ${qn} четверти. Найдите ${what}.`,`${given} және α — ${qn} ширектің бұрышы екені белгілі. ${what} табыңыз.`),ans,w);}
+const EQ=[['sin x = 1/2',`(−1)<sup>n</sup>π/6 + πn`],['sin x = √2/2',`(−1)<sup>n</sup>π/4 + πn`],['sin x = √3/2',`(−1)<sup>n</sup>π/3 + πn`],['sin x = −1/2',`(−1)<sup>n+1</sup>π/6 + πn`],['cos x = 1/2','±π/3 + 2πn'],['cos x = √2/2','±π/4 + 2πn'],['cos x = √3/2','±π/6 + 2πn'],['cos x = −1/2','±2π/3 + 2πn'],['tg x = 1','π/4 + πn'],['tg x = √3','π/3 + πn'],['tg x = −1','−π/4 + πn'],['tg x = √3/3','π/6 + πn'],['sin x = 1','π/2 + 2πn'],['cos x = 0','π/2 + πn'],['sin x = 0','πn'],['cos x = −1','π + 2πn']];
+function t4(){const e=pick(EQ);const f=e[0].slice(0,3);const same=EQ.filter(x=>x!==e&&x[0].slice(0,3)===f).map(x=>x[1]);const other=EQ.filter(x=>x[0].slice(0,3)!==f).map(x=>x[1]);
+  const w=shuffle(same).concat(shuffle(other));return Q(L(`Решите уравнение ${e[0]}.`,`${e[0]} теңдеуін шешіңіз.`),`x = ${e[1]}, n ∈ Z`,w.map(x=>`x = ${x}, n ∈ Z`));}
+const RED=[['sin(π − α)','sin α'],['sin(π + α)','−sin α'],['cos(π − α)','−cos α'],['cos(π/2 − α)','sin α'],['sin(π/2 + α)','cos α'],['cos(π/2 + α)','−sin α'],['sin(3π/2 − α)','−cos α'],['cos(3π/2 + α)','sin α'],['cos(2π − α)','cos α'],['sin(2π − α)','−sin α'],['cos(π + α)','−cos α'],['sin(3π/2 + α)','−cos α'],['tg(π + α)','tg α'],['tg(π/2 − α)','ctg α'],['tg(π − α)','−tg α'],['ctg(π/2 + α)','−tg α']];
+function t5(){const r=pick(RED);const tg=r[0].startsWith('tg')||r[0].startsWith('ctg');const pool=tg?['tg α','−tg α','ctg α','−ctg α']:['sin α','−sin α','cos α','−cos α'];
+  return Q(L(`Упростите выражение ${r[0]}.`,`${r[0]} өрнегін ықшамдаңыз.`),r[1],pool.filter(x=>x!==r[1]));}
+// степени и корни
+const PW=[[8,'2/3',4],[27,'2/3',9],[16,'3/4',8],[32,'3/5',8],[81,'3/4',27],[125,'2/3',25],[64,'5/6',32],[4,'−3/2',1/8],[9,'−1/2',1/3],[16,'−1/4',1/2],[27,'−2/3',1/9],[625,'3/4',125],[64,'2/3',16],[8,'−1/3',1/2],[25,'3/2',125],[49,'1/2',7]];
+function p1(){const a=pick(PW);let b;do{b=pick(PW);}while(b===a);const s=pick([1,-1]);const v=a[2]+s*b[2];const txt=`${sup(a[0],a[1])} ${s>0?'+':'−'} ${sup(b[0],b[1])}`;
+  return Q(L(`Вычислите: ${txt}`,`Есептеңіз: ${txt}`),nv(v),[nv(a[2]-s*b[2]),nv(a[2]*b[2]),nv(v+1),nv(v*2),nv(-v)]);}
+const RT=[[2,49,7],[2,64,8],[2,121,11],[3,-8,-2],[3,64,4],[3,125,5],[3,-27,-3],[3,1000,10],[4,81,3],[4,16,2],[4,625,5],[5,32,2],[5,-32,-2],[5,-1,-1]];
+const rr=(n,x)=>(n===2?'√':n===3?'∛':n===4?'∜':'<sup>'+n+'</sup>√')+(x<0?'(−'+(-x)+')':x);
+function p2(){const t=shuffle(RT).slice(0,3);const s=[1,pick([1,-1]),pick([1,-1])];const v=t.reduce((acc,x,i)=>acc+s[i]*x[2],0);const txt=t.map((x,i)=>(i?(s[i]>0?' + ':' − '):'')+rr(x[0],x[1])).join('');
+  return Q(L(`Вычислите: ${txt}`,`Есептеңіз: ${txt}`),nv(v),[nv(v+2),nv(v-2),nv(-v),nv(t.reduce((acc,x,i)=>acc+s[i]*Math.abs(x[2]),0)),nv(v+1)]);}
+function p3(){const fr=()=>{const q=pick([2,3,4,5,6]);let p;do{p=ri(-5,5);}while(!p||gcd(p,q)!==1);return[p,q];};let a,b,op;do{a=fr();b=fr();op=pick(['·',':']);}while(false);
+  const num=op==='·'?a[0]*b[1]+b[0]*a[1]:a[0]*b[1]-b[0]*a[1],den=a[1]*b[1];const g=gcd(num,den);const res=(n,d)=>{if(n===0)return'1';const g=gcd(n,d);n/=g;d/=g;return d===1?(n===1?'a':sup('a',neg(n))):sup('a',(n<0?'−':'')+Math.abs(n)+'/'+d);};
+  const ft=x=>(x[0]<0?'−':'')+Math.abs(x[0])+'/'+x[1];const txt=`${sup('a',ft(a))} ${op} ${sup('a',ft(b))}`;
+  return Q(L(`Упростите выражение (a &gt; 0): ${txt}`,`Өрнекті ықшамдаңыз (a &gt; 0): ${txt}`),res(num,den),[res(a[0]*b[0],a[1]*b[1]),res(op==='·'?a[0]*b[1]-b[0]*a[1]:a[0]*b[1]+b[0]*a[1],den),res(a[0]+b[0],a[1]+b[1]),res(-num,den),res(num+den,den)]);}
+function p4(){const m=pick([2,3,5,6,7]);let c;do{c=[ri(1,5),ri(1,5),ri(1,5)];}while(new Set(c).size<3);const s=pick([1,-1]);const k=c[0]+c[1]+s*c[2];if(k===0||k===1)return p4();
+  const tx=c.map((x,i)=>(i===2?(s>0?' + ':' − '):i?' + ':'')+'√'+(x*x*m)).join('');const f=v=>v===1?'√'+m:v===-1?'−√'+m:neg(v)+'√'+m;
+  return Q(L(`Упростите: ${tx}`,`Ықшамдаңыз: ${tx}`),f(k),[f(k+1),f(k-1),f(-k),'√'+(c[0]*c[0]*m+c[1]*c[1]*m+s*c[2]*c[2]*m>0?c[0]*c[0]*m+c[1]*c[1]*m+s*c[2]*c[2]*m:m),f(k*m)]);}
+function p5(){const a=pick([2,3,5,6,7,10,11,13,14,15,17]),b=ri(1,4);const v=a-b*b;return Q(L(`Вычислите: (√${a} − ${b})(√${a} + ${b})`,`Есептеңіз: (√${a} − ${b})(√${a} + ${b})`),nv(v),[nv(a+b*b),nv(a-b),nv(b*b-a),nv(a*a-b*b)]);}
+// иррациональные
+const lin=(a,b)=>{let s=a===1?'x':a===-1?'−x':neg(a)+'x';if(b)s+=(b<0?' − ':' + ')+Math.abs(b);return s;};
+function i1(){const a=pick([1,2,3,4,5]),c=ri(1,7),x0=ri(-5,9);const b=c*c-a*x0;return Q(L(`Решите уравнение √(${lin(a,b)}) = ${c}.`,`√(${lin(a,b)}) = ${c} теңдеуін шешіңіз.`),`x = ${nv(x0)}`,[`x = ${nv((c-b)/a)}`,`x = ${nv((c*c+b)/a)}`,`x = ${nv(-x0)}`,`x = ${nv(x0+1)}`,L('корней нет','түбірі жоқ')]);}
+function i2(){let m,x1,x2,a,b,it=0;do{m=ri(-2,4);x1=ri(m+1,m+7);x2=ri(m-6,m-1);a=x1+x2-2*m;b=m*m-x1*x2;it++;}while((a===0||Math.abs(a)>9)&&it<200);
+  return Q(L(`Решите уравнение √(${lin(a,b)}) = ${lin(1,-m)}.`,`√(${lin(a,b)}) = ${lin(1,-m)} теңдеуін шешіңіз.`),`x = ${nv(x1)}`,[`x = ${nv(x2)}`,`x = ${nv(Math.min(x1,x2))}; x = ${nv(Math.max(x1,x2))}`,L('корней нет','түбірі жоқ'),`x = ${nv(-x1)}`]);}
+function i3(){const a=ri(-6,3),b=a+ri(2,9);return Q(L(`Найдите область определения выражения √(x ${a<0?'+ '+(-a):'− '+a}) + √(${neg(b)} − x).`.replace('√(x − 0)','√x'),`√(x ${a<0?'+ '+(-a):'− '+a}) + √(${neg(b)} − x) өрнегінің анықталу облысын табыңыз.`.replace('√(x − 0)','√x')),iv(a,b,1,1),[iv(a,b,0,0),iv(-b,-a,1,1),`(−∞; ${nv(a)}] ∪ [${nv(b)}; +∞)`,iv(a,null,1,0)]);}
+function i4(){const a=ri(-4,6),c=ri(1,4),op=pick(['<','≤']);const st=op==='≤';const e=a+c*c;const lhs=`√(x ${a<0?'+ '+(-a):'− '+a})`.replace('√(x − 0)','√x');
+  return Q(L(`Решите неравенство ${lhs} ${op==='<'?'&lt;':'≤'} ${c}.`,`${lhs} ${op==='<'?'&lt;':'≤'} ${c} теңсіздігін шешіңіз.`),iv(a,e,1,st),[iv(null,e,0,st),iv(a,a+c,1,st),iv(a,e,0,!st),iv(e,null,!st,0)]);}
+function i5(){let a,c;do{a=ri(1,5);c=ri(1,5);}while(a===c);const x0=ri(-4,7);const b=ri(-a*x0,-a*x0+8),d=b+(a-c)*x0;return Q(L(`Решите уравнение √(${lin(a,b)}) = √(${lin(c,d)}).`,`√(${lin(a,b)}) = √(${lin(c,d)}) теңдеуін шешіңіз.`),`x = ${nv(x0)}`,[`x = ${nv((b+d)/(a-c))}`,`x = ${nv(-x0)}`,L('корней нет','түбірі жоқ'),`x = ${nv(x0+2)}`]);}
+// показательная функция
+const INC=[['(√3)<sup>x</sup>',1],['(π/2)<sup>x</sup>',1],['(5/4)<sup>x</sup>',1],['1,2<sup>x</sup>',1],['(√2)<sup>x</sup>',1],['3<sup>x</sup>',1],['(4/3)<sup>x</sup>',1]],DEC=[['0,3<sup>x</sup>'],['(2/3)<sup>x</sup>'],['(1/5)<sup>x</sup>'],['(π/4)<sup>x</sup>'],['0,9<sup>x</sup>'],['(√2/2)<sup>x</sup>'],['(3/4)<sup>x</sup>'],['(√3 − 1)<sup>x</sup>']];
+function e1(){const inc=R()<.5;const c=pick(inc?INC:DEC)[0];const w=shuffle(inc?DEC:INC).slice(0,3).map(x=>'y = '+x[0]);return Q(inc?L('Какая из функций возрастает на всей числовой прямой?','Қай функция бүкіл сан түзуінде өседі?'):L('Какая из функций убывает на всей числовой прямой?','Қай функция бүкіл сан түзуінде кемиді?'),'y = '+c,w);}
+function e2(){const[b,bt]=pick([[2,'2'],[3,'3'],[5,'5'],[.5,'(1/2)'],[1/3,'(1/3)']]);const n=ri(-6,6),k=pick([1,1,-1]);const f=`y = ${k<0?'−':''}${sup(bt,'x')}${n?(n>0?' + ':' − ')+Math.abs(n):''}`;
+  return Q(L(`Найдите множество значений функции ${f}.`,`${f} функциясының мәндер жиынын табыңыз.`),k>0?iv(n,null,0,0):iv(null,n,0,0),[k>0?iv(null,n,0,0):iv(n,null,0,0),iv(0,null,0,0),k>0?iv(n,null,1,0):iv(null,n,0,1),'(−∞; +∞)',iv(-n,null,0,0)]);}
+function e3(){const[b,bt]=pick([[2,'2'],[3,'3'],[5,'5'],[.5,'(1/2)'],[1/3,'(1/3)'],[4,'4']]);let c;do{c=ri(-3,4);}while(c===0||c===1);const m=ri(-3,3);const v=b**c;const e=m===0?'x':lin(1,-m);
+  return Q(L(`Решите уравнение ${sup(bt,e)} = ${nv(v)}.`,`${sup(bt,e)} = ${nv(v)} теңдеуін шешіңіз.`),`x = ${nv(c+m)}`,[`x = ${nv(c-m)}`,`x = ${nv(-c+m)}`,`x = ${nv(v+m)}`,`x = ${nv(c)}`,`x = ${nv(c+m+1)}`]);}
+function e4(){const[b,bt]=pick([[2,'2'],[3,'3'],[5,'5'],[.5,'(1/2)'],[1/3,'(1/3)'],[.2,'0,2']]);let c;do{c=ri(-3,3);}while(c===0);const op=pick(['>','≥','<','≤']);const v=b**c;const up=b>1;const strict=op==='>'||op==='<';const gt=op==='>'||op==='≥';
+  const right=gt===up;const ans=right?iv(c,null,!strict,0):iv(null,c,0,!strict);const flip=right?iv(null,c,0,!strict):iv(c,null,!strict,0);
+  return Q(L(`Решите неравенство ${sup(bt,'x')} ${op==='>'?'&gt;':op==='<'?'&lt;':op} ${nv(v)}.`,`${sup(bt,'x')} ${op==='>'?'&gt;':op==='<'?'&lt;':op} ${nv(v)} теңсіздігін шешіңіз.`),ans,[flip,right?iv(c,null,strict,0):iv(null,c,0,strict),right?iv(-c,null,!strict,0):iv(null,-c,0,!strict),right?iv(v,null,!strict,0):iv(null,v,0,!strict)]);}
+const PTS=[[2,2],[3,2],[2,3],[5,2],[.5,2],[1/3,2],[.5,3],[2,-1],[3,-2],[.5,-2],[1/4,-1],[9,.5],[4,1.5],[8,1/3],[27,-1/3],[4,-2]];
+function e5(){const[a,x0]=pick(PTS);const y0=a**x0;const xt=x0===.5?'1/2':x0===1/3?'1/3':x0===-1/3?'−1/3':x0===1.5?'3/2':nv(x0);
+  return Q(L(`График функции y = a<sup>x</sup> проходит через точку (${xt}; ${nv(y0)}). Найдите a.`,`y = a<sup>x</sup> функциясының графигі (${xt}; ${nv(y0)}) нүктесі арқылы өтеді. a-ны табыңыз.`),nv(a),[nv(1/a),nv(y0/x0),nv(a*a),nv(y0*Math.abs(x0)),nv(a+1)]);}
+const SLOTS=[t1,t2,t3,t4,t5,p1,p2,p3,p4,p5,i1,i2,i3,i4,i5,e1,e2,e3,e4,e5];
+// построение варианта: одинаково для всех на данном варианте
+function seedOf(v,i){let h=2166136261;for(const c of `kr-mo-${v}-${i}-2026`)h=Math.imul(h^c.charCodeAt(0),16777619);for(let k=0;k<3;k++){h^=h>>>13;h=Math.imul(h,0x5bd1e995);}return h>>>0;}
+function buildVariant(v){const out=[];SLOTS.forEach((g,i)=>{R=mulberry(seedOf(v,i));const T=g();const w=[];T.w.forEach(x=>{if(x!==T.a&&!w.includes(x))w.push(x);});
+    let k=2;while(w.length<3&&k<40){const c=T.a.replace(/\d+/,m=>String(+m+k));if(c!==T.a&&!w.includes(c))w.push(c);k++;}while(w.length<3)w.push(['(0; 1)','[1; +∞)','(−∞; −1]'][w.length]);
+    const opts=shuffle([T.a,...w.slice(0,3)]);out.push({q:T.q,opts,ans:opts.indexOf(T.a),topic:Math.floor(i/5)});});R=Math.random;return out;}
+
+/* ================== интерфейс ================== */
+const UI=()=>({eyebrow:L('Отделение МО · Математика','МО бөлімі · Математика'),title:L('Семестровая контрольная работа по математике','Математикадан семестрлік бақылау жұмысы'),
+ intro:L(`20 заданий с выбором одного ответа: тригонометрия, степени и корни, иррациональные уравнения и неравенства, показательная функция. Время — ${DURATION_MIN} минут.`,`Бір жауапты таңдайтын 20 тапсырма: тригонометрия, дәрежелер мен түбірлер, иррационал теңдеулер мен теңсіздіктер, көрсеткіштік функция. Уақыты — ${DURATION_MIN} минут.`),
+ lName:L('Фамилия и имя','Тегі және аты'),lGroup:L('Группа','Топ'),lVar:L('Вариант','Нұсқа'),start:L('Начать контрольную','Бақылау жұмысын бастау'),rulesH:L('Правила','Ережелер'),
+ teacher:L('Для преподавателя','Оқытушыға арналған'),prev:L('← Назад','← Артқа'),next:L('Далее →','Келесі →'),finish:L('Завершить и получить результат','Аяқтау және нәтижені алу'),
+ resEyebrow:L('Результат контрольной работы','Бақылау жұмысының нәтижесі'),score:L('Баллы','Балл'),grade:L('Оценка','Баға'),timeUsed:L('Время','Уақыт'),
+ save:L('Сохранить отчёт Word (.docx)','Word есебін сақтау (.docx)'),share:L('Отправить файл (WhatsApp, Telegram, почта)','Файлды жіберу (WhatsApp, Telegram, пошта)'),copy:L('Скопировать результат текстом','Нәтижені мәтінмен көшіру'),
+ details:L('Ответы по заданиям','Тапсырмалар бойынша жауаптар'),newAttempt:L('Новая попытка (нужен пароль преподавателя)','Жаңа әрекет (оқытушы құпиясөзі қажет)'),
+ pass:L('Пароль преподавателя','Оқытушы құпиясөзі'),login:L('Войти','Кіру'),keyNote:L('Ключ ответов по вариантам (буквы А, Б, В, Г — одинаковые на русском и казахском).','Нұсқалар бойынша жауаптар кілті (А, Б, В, Г әріптері орыс және қазақ тілдерінде бірдей).'),
+ verifyH:L('Проверка отчёта','Есепті тексеру'),verifyNote:L('Введите ФИО и группу из отчёта и скопируйте строку ответов — приложение пересчитает баллы и покажет контрольный код. Если код в отчёте другой, отчёт изменяли.','Есептегі аты-жөні мен тобын енгізіп, жауаптар жолын көшіріңіз — қосымша балдарды қайта есептеп, бақылау кодын көрсетеді. Есептегі код басқа болса, есеп өзгертілген.'),
+ ansLine:L('Строка ответов из отчёта','Есептегі жауаптар жолы'),verify:L('Проверить','Тексеру'),unlock:L('Разрешить новую попытку на этом устройстве','Осы құрылғыда жаңа әрекетке рұқсат беру'),back:L('← На главную','← Басты бетке')});
+function rulesHTML(){return[L(`Введите фамилию, имя, группу и выберите вариант, который назвал преподаватель.`,`Тегіңізді, атыңызды, тобыңызды енгізіп, оқытушы айтқан нұсқаны таңдаңыз.`),L(`На работу даётся ${DURATION_MIN} минут; таймер вверху. По истечении времени работа завершится автоматически.`,`Жұмысқа ${DURATION_MIN} минут беріледі; таймер жоғарыда. Уақыт біткенде жұмыс автоматты түрде аяқталады.`),L('В каждом задании выберите один ответ. До завершения ответы можно менять; номера вверху — быстрый переход.','Әр тапсырмада бір жауапты таңдаңыз. Аяқтағанша жауаптарды өзгертуге болады; жоғарыдағы нөмірлер — жылдам өту.'),L('Не закрывайте страницу и не переключайтесь на другие приложения — выходы из теста фиксируются в отчёте.','Бетті жаппаңыз және басқа қосымшаларға ауыспаңыз — тесттен шығулар есепке жазылады.'),L('После завершения сохраните отчёт Word и отправьте его преподавателю (WhatsApp, Telegram или почта).','Аяқтағаннан кейін Word есебін сақтап, оқытушыға жіберіңіз (WhatsApp, Telegram немесе пошта).')].map(x=>`<li>${x}</li>`).join('');}
+function applyUI(){const u=UI();document.querySelectorAll('[data-i]').forEach(e=>{if(u[e.dataset.i]!==undefined)e.textContent=u[e.dataset.i];});$('#rules').innerHTML=rulesHTML();document.documentElement.lang=LANG==='kz'?'kk':'ru';
+  [...$('#langSw').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));$('#fVar').querySelectorAll('option').forEach(o=>o.textContent=L('Вариант ','Нұсқа ')+o.value);}
+
+/* ================== состояние ================== */
+let S=null;const KEY='kr-mo-state';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){S=null;}
+let QS=[],cur=0,tick=null;
+function show(id){['vStart','vTest','vRes','vTeach'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));scrollTo(0,0);}
+function startTest(){const name=$('#fName').value.trim().replace(/\s+/g,' '),group=$('#fGroup').value.trim(),v=+$('#fVar').value;const m=$('#startMsg');
+  if(name.length<3||!group){m.textContent=L('Введите фамилию, имя и группу.','Тегіңізді, атыңызды және тобыңызды енгізіңіз.');m.classList.remove('hidden');return;}
+  S={name,group,v,ans:Array(NQ).fill(-1),start:Date.now(),deadline:Date.now()+DURATION_MIN*60000,leaves:0,done:false};save();openTest();}
+function openTest(){QS=buildVariant(S.v);cur=0;show('vTest');$('#tWho').textContent=S.name;renderQ();clearInterval(tick);tick=setInterval(updTimer,500);updTimer();}
+function updTimer(){const left=Math.max(0,S.deadline-Date.now());const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);const t=$('#tTimer');t.textContent=`${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('low',left<5*60000);if(left<=0)finish(true);}
+function renderQ(){const q=QS[cur],let_=LET();$('#tVar').textContent=L('Вариант ','Нұсқа ')+S.v;$('#qNum').textContent=L('Задание ','Тапсырма ')+(cur+1)+' / '+NQ;$('#qTopic').textContent=TOP()[q.topic];
+  $('#qText').innerHTML=q.q;$('#qOpts').innerHTML=q.opts.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="${S.ans[cur]===j}"><span class="k">${let_[j]}</span><span>${o}</span></button>`).join('');
+  $('#tGrid').innerHTML=QS.map((x,i)=>`<button data-g="${i}" class="${S.ans[i]>=0?'done':''} ${i===cur?'cur':''}">${i+1}</button>`).join('');
+  $('#bPrev').disabled=cur===0;$('#bNext').textContent=cur===NQ-1?L('К завершению ↓','Аяқтауға ↓'):UI().next;$('#finWarn').classList.add('hidden');}
+// перерисовка вопроса после смены языка
+function rebuild(){if(S&&!S.done&&!$('#vTest').classList.contains('hidden')){QS=buildVariant(S.v);renderQ();}if(S&&S.done&&!$('#vRes').classList.contains('hidden'))showResult();}
+let warned=false;
+function finish(auto){if(!S||S.done)return;const empty=S.ans.filter(a=>a<0).length;if(!auto&&empty&&!warned){warned=true;const w=$('#finWarn');w.textContent=L(`Без ответа осталось заданий: ${empty}. Нажмите «Завершить» ещё раз, чтобы закончить.`,`Жауапсыз қалған тапсырмалар: ${empty}. Аяқтау үшін «Аяқтау» батырмасын тағы басыңыз.`);w.classList.remove('hidden');w.scrollIntoView({block:'center'});return;}
+  clearInterval(tick);S.done=true;S.end=Math.min(Date.now(),S.deadline);S.auto=!!auto;save();showResult();}
+function calc(){QS=buildVariant(S.v);const ok=S.ans.map((a,i)=>a===QS[i].ans);const n=ok.filter(Boolean).length;const pct=Math.round(n/NQ*100);return{ok,n,pct,grade:GRADE(pct)};}
+function hashCode(str){let h=5381;for(const ch of str)h=((h*33)^ch.codePointAt(0))>>>0;return h.toString(36).toUpperCase().padStart(7,'0').slice(-7);}
+const ansLine=()=>`В${S.v}: `+S.ans.map((a,i)=>(i+1)+(a<0?'—':['А','Б','В','Г'][a])).join(' ');
+const codeFor=(name,group,line)=>hashCode(name.toLowerCase()+'|'+group.toLowerCase()+'|'+line+'|'+SALT);
+const fmtT=ms=>{const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return `${m} ${L('мин','мин')} ${s} ${L('с','с')}`;};
+const dt=t=>{const d=new Date(t);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});};
+function showResult(){const r=calc();show('vRes');$('#rName').textContent=`${S.name}, ${S.group}`;$('#rScore').textContent=`${r.n} / ${NQ}`;$('#rGrade').textContent=r.grade;$('#rTime').textContent=fmtT(S.end-S.start);
+  $('#howSend').innerHTML=[L('Нажмите «Сохранить отчёт Word» — файл появится в «Загрузках» (на iPhone — в приложении «Файлы»).','«Word есебін сақтау» батырмасын басыңыз — файл «Жүктеулер» қалтасында пайда болады (iPhone-да — «Файлдар» қосымшасында).'),L('Откройте WhatsApp/Telegram, чат с преподавателем → скрепка 📎 → «Документ» → выберите файл.','WhatsApp/Telegram-да оқытушымен чатты ашыңыз → қыстырғыш 📎 → «Құжат» → файлды таңдаңыз.'),L('Если файл не сохраняется — нажмите «Скопировать результат текстом» и вставьте текст в чат.','Файл сақталмаса — «Нәтижені мәтінмен көшіру» батырмасын басып, мәтінді чатқа қойыңыз.')].map(x=>`<li>${x}</li>`).join('');
+  const let_=['А','Б','В','Г'];$('#rTable').innerHTML=`<tr><th>№</th><th>${L('Тема','Тақырып')}</th><th>${L('Ответ','Жауап')}</th><th>${L('Итог','Нәтиже')}</th></tr>`+QS.map((q,i)=>`<tr><td>${i+1}</td><td>${esc(TOP()[q.topic])}</td><td>${S.ans[i]<0?'—':let_[S.ans[i]]}</td><td class="${r.ok[i]?'y':'n'}">${r.ok[i]?'✓':'✗'}</td></tr>`).join('');
+  $('#bShare').classList.toggle('hidden',!canShareFiles());}
+
+/* ================== отчёт Word (.docx) ================== */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
+function zip(files){const enc=new TextEncoder();const parts=[],cd=[];let off=0;
+  for(const[name,text]of files){const nb=enc.encode(name),db=enc.encode(text),c=crc32(db);const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer),nb,db);const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x0800,true);d.setUint16(10,0,true);d.setUint16(12,0,true);d.setUint16(14,0x21,true);d.setUint32(16,c,true);d.setUint32(20,db.length,true);d.setUint32(24,db.length,true);d.setUint16(28,nb.length,true);d.setUint32(42,off,true);
+    cd.push(new Uint8Array(d.buffer),nb);off+=30+nb.length+db.length;}
+  const cdSize=cd.reduce((s,a)=>s+a.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});}
+const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// html (только текст и <sup>) → runs
+function runs(html,o){o=o||{};const pr=x=>`<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${o.b?'<w:b/>':''}${x?'<w:vertAlign w:val="superscript"/>':''}<w:sz w:val="${o.sz||24}"/>${o.color?`<w:color w:val="${o.color}"/>`:''}</w:rPr>`;
+  const t=html.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ');let out='';const re=/<sup>(.*?)<\/sup>/g;let last=0,m;
+  while((m=re.exec(t))){if(m.index>last)out+=`<w:r>${pr(0)}<w:t xml:space="preserve">${xe(t.slice(last,m.index).replace(/<[^>]+>/g,''))}</w:t></w:r>`;out+=`<w:r>${pr(1)}<w:t xml:space="preserve">${xe(m[1].replace(/<[^>]+>/g,''))}</w:t></w:r>`;last=re.lastIndex;}
+  if(last<t.length)out+=`<w:r>${pr(0)}<w:t xml:space="preserve">${xe(t.slice(last).replace(/<[^>]+>/g,''))}</w:t></w:r>`;return out;}
+const para=(html,o)=>{o=o||{};return `<w:p><w:pPr>${o.center?'<w:jc w:val="center"/>':''}<w:spacing w:after="${o.after??80}"/></w:pPr>${runs(html,o)}</w:p>`;};
+const cell=(html,w,o)=>{o=o||{};return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:''}<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr>${o.center?'<w:jc w:val="center"/>':''}<w:spacing w:after="0"/></w:pPr>${runs(html,o)}</w:p></w:tc>`;};
+function buildDocx(){const r=calc();const let_=['А','Б','В','Г'];const line=ansLine();const code=codeFor(S.name,S.group,line);
+  const W=[600,1900,4300,1300,1300];const B='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="8" w:space="0" w:color="666666"/>`).join('')+'</w:tblBorders>';
+  const head=[ '№',L('Тема','Тақырып'),L('Задание','Тапсырма'),L('Ответ студента','Студент жауабы'),L('Результат','Нәтиже')];
+  let rows=`<w:tr><w:trPr><w:tblHeader/></w:trPr>${head.map((h,i)=>cell(h,W[i],{b:1,center:1,fill:'D9E2F3',sz:22})).join('')}</w:tr>`;
+  QS.forEach((q,i)=>{const a=S.ans[i];rows+=`<w:tr>${cell(String(i+1),W[0],{center:1,sz:22})}${cell(TOP()[q.topic],W[1],{sz:20})}${cell(q.q,W[2],{sz:20})}${cell(a<0?L('нет ответа','жауап жоқ'):let_[a]+') '+q.opts[a],W[3],{sz:20})}${cell(r.ok[i]?L('верно','дұрыс'):L('неверно','қате'),W[4],{center:1,b:1,sz:20,color:r.ok[i]?'157A43':'B42318'})}</w:tr>`;});
+  const info=[[L('Студент','Студент'),S.name],[L('Группа','Топ'),S.group],[L('Вариант','Нұсқа'),String(S.v)],[L('Начало','Басталуы'),dt(S.start)],[L('Окончание','Аяқталуы'),dt(S.end)+(S.auto?L(' (время истекло)',' (уақыт бітті)'):'')],[L('Затрачено времени','Жұмсалған уақыт'),fmtT(S.end-S.start)],[L('Выходов из теста','Тесттен шығулар'),String(S.leaves||0)],[L('Правильных ответов','Дұрыс жауаптар'),`${r.n} ${L('из','/')} ${NQ} (${r.pct} %)`],[L('Оценка','Баға'),String(r.grade)]];
+  const iw=[3200,6200];let itab=info.map(([k,v])=>`<w:tr>${cell(k,iw[0],{b:1,sz:22,fill:'F2F4F8'})}${cell(esc(v),iw[1],{sz:22,b:k===L('Оценка','Баға')})}</w:tr>`).join('');
+  const body=para(L('Семестровая контрольная работа по математике','Математикадан семестрлік бақылау жұмысы'),{b:1,sz:30,center:1,after:60})+para(L('Отделение МО','МО бөлімі'),{center:1,sz:24,after:200})
+   +`<w:tbl><w:tblPr><w:tblW w:w="9400" w:type="dxa"/>${B}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${iw.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${itab}</w:tbl>`
+   +para('',{after:120})+para(L('Ответы по заданиям','Тапсырмалар бойынша жауаптар'),{b:1,sz:26,after:100})
+   +`<w:tbl><w:tblPr><w:tblW w:w="9400" w:type="dxa"/>${B}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows}</w:tbl>`
+   +para('',{after:120})+para(L('Строка ответов: ','Жауаптар жолы: ')+line,{sz:20})+para(L('Контрольный код: ','Бақылау коды: ')+code,{sz:20,b:1});
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="850" w:bottom="1000" w:left="1250" w:header="600" w:footer="600" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  return zip([['[Content_Types].xml',ct],['_rels/.rels',rels],['word/document.xml',doc]]);}
+const fileName=()=>`${L('Контрольная','Бақылау')}_${S.group}_${S.name}_${L('вар','нұс')}${S.v}.docx`.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'_');
+function canShareFiles(){try{const f=new File([new Blob(['x'])],'t.docx',{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});return !!(navigator.canShare&&navigator.canShare({files:[f]}));}catch(e){return false;}}
+function msg(t,cls){const m=$('#sendMsg');m.className='status '+cls;m.textContent=t;}
+let dl=null;const dlReady=(async()=>{try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads');}catch(e){dl=null;}})();
+async function saveDocx(){const blob=buildDocx(),name=fileName();
+  if(dl){try{await dl.save({filename:name,data:blob});msg(L('Файл сохранён. Теперь отправьте его преподавателю (см. инструкцию ниже).','Файл сақталды. Енді оны оқытушыға жіберіңіз (төмендегі нұсқаулықты қараңыз).'),'ok');return;}catch(e){if(e&&e.code==='declined'){msg(L('Сохранение отменено.','Сақтау тоқтатылды.'),'warn');return;}}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);msg(L('Файл скачивается. Если ничего не произошло — нажмите «Отправить файл» или «Скопировать результат текстом».','Файл жүктелуде. Ештеңе болмаса — «Файлды жіберу» немесе «Нәтижені мәтінмен көшіру» батырмасын басыңыз.'),'ok');}
+  catch(e){msg(L('Не удалось сохранить файл на этом устройстве. Скопируйте результат текстом.','Бұл құрылғыда файлды сақтау мүмкін болмады. Нәтижені мәтінмен көшіріңіз.'),'bad');}}
+async function shareDocx(){const f=new File([buildDocx()],fileName(),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});try{await navigator.share({files:[f],title:fileName()});msg(L('Файл передан в выбранное приложение.','Файл таңдалған қосымшаға жіберілді.'),'ok');}catch(e){if(e&&e.name!=='AbortError')msg(L('Отправка недоступна здесь — сохраните файл кнопкой выше.','Мұнда жіберу мүмкін емес — файлды жоғарыдағы батырмамен сақтаңыз.'),'warn');}}
+function resultText(){const r=calc();const let_=['А','Б','В','Г'];return [L('Семестровая контрольная по математике (МО)','Математикадан семестрлік бақылау (МО)'),`${L('Студент','Студент')}: ${S.name}`,`${L('Группа','Топ')}: ${S.group}`,`${L('Вариант','Нұсқа')}: ${S.v}`,`${L('Результат','Нәтиже')}: ${r.n}/${NQ} (${r.pct} %), ${L('оценка','баға')} ${r.grade}`,`${L('Время','Уақыт')}: ${fmtT(S.end-S.start)}, ${L('выходов','шығулар')}: ${S.leaves||0}`,ansLine(),`${L('Код','Код')}: ${codeFor(S.name,S.group,ansLine())}`].join('\n');}
+async function copyText(){const t=resultText();try{await navigator.clipboard.writeText(t);msg(L('Результат скопирован — вставьте его в чат с преподавателем.','Нәтиже көшірілді — оны оқытушымен чатқа қойыңыз.'),'ok');}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');msg(L('Результат скопирован.','Нәтиже көшірілді.'),'ok');}catch(_){msg(t,'warn');}ta.remove();}}
+
+/* ================== преподаватель ================== */
+let kv=1;
+function renderKey(){$('#keyVar').innerHTML=[1,2,3,4].map(v=>`<button data-kv="${v}" aria-pressed="${v===kv}">${L('Вариант','Нұсқа')} ${v}</button>`).join('');const Q2=buildVariant(kv);
+  $('#keyTable').innerHTML=`<tr><th>№</th><th>${L('Задание','Тапсырма')}</th><th>${L('Ответ','Жауап')}</th></tr>`+Q2.map((q,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${q.q}</td><td><b>${['А','Б','В','Г'][q.ans]}</b>) ${q.opts[q.ans]}</td></tr>`).join('');}
+function verify(){const name=$('#vName').value.trim().replace(/\s+/g,' '),group=$('#vGroup').value.trim(),line=$('#vLine').value.trim().replace(/\s+/g,' ');const m=line.match(/^В(\d):\s*(.*)$/);const box=$('#vRes2');
+  if(!m){box.innerHTML=`<div class="status bad">${L('Строка должна начинаться с «В1:», «В2:» …','Жол «В1:», «В2:» … деп басталуы керек')}</div>`;return;}
+  const v=+m[1],Q2=buildVariant(v);const picks=Array(NQ).fill(-1);m[2].split(' ').forEach(tok=>{const t=tok.match(/^(\d+)(.)$/);if(t){const i=+t[1]-1,c='АБВГ'.indexOf(t[2]);if(i>=0&&i<NQ)picks[i]=c;}});
+  const n=picks.filter((p,i)=>p===Q2[i].ans).length,pct=Math.round(n/NQ*100);box.innerHTML=`<div class="status ok">${L('Правильных','Дұрыс')}: ${n}/${NQ} (${pct} %), ${L('оценка','баға')} ${GRADE(pct)}<br>${L('Контрольный код должен быть','Бақылау коды мынадай болуы керек')}: <b>${codeFor(name,group,`В${v}: `+m[2])}</b></div>`;}
+
+/* ================== события ================== */
+$('#langSw').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;LANG=b.dataset.l;try{localStorage.setItem('kr-lang',LANG);}catch(_){}applyUI();rebuild();if(!$('#vTeach').classList.contains('hidden')&&!$('#tPanel').classList.contains('hidden'))renderKey();});
+$('#themeSw').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;[...$('#themeSw').children].forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('kr-theme',b.dataset.t);}catch(_){}});
+try{const t=localStorage.getItem('kr-theme');if(t){document.documentElement.dataset.theme=t;[...$('#themeSw').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));}}catch(_){}
+$('#bStart').addEventListener('click',startTest);
+$('#qOpts').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||!S||S.done)return;S.ans[cur]=+b.dataset.j;save();renderQ();});
+$('#tGrid').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;cur=+b.dataset.g;renderQ();});
+$('#bPrev').addEventListener('click',()=>{if(cur>0){cur--;renderQ();}});
+$('#bNext').addEventListener('click',()=>{if(cur<NQ-1){cur++;renderQ();scrollTo(0,0);}else $('#bFinish').scrollIntoView({block:'center'});});
+$('#bFinish').addEventListener('click',()=>finish(false));
+$('#bSave').addEventListener('click',saveDocx);$('#bShare').addEventListener('click',shareDocx);$('#bCopy').addEventListener('click',copyText);
+$('#bTeacher').addEventListener('click',()=>{show('vTeach');});$('#bBack').addEventListener('click',()=>{if(S&&S.done)showResult();else if(S&&!S.done)openTest();else show('vStart');});
+$('#bNew').addEventListener('click',()=>{show('vTeach');$('#unlockBox').classList.remove('hidden');});
+$('#bLogin').addEventListener('click',()=>{if($('#tPass').value.trim()===TEACHER_PASS){$('#tLogin').classList.add('hidden');$('#tPanel').classList.remove('hidden');renderKey();if(S&&S.done)$('#unlockBox').classList.remove('hidden');}else{const m=$('#tPassMsg');m.textContent=L('Неверный пароль','Құпиясөз қате');m.classList.remove('hidden');}});
+$('#keyVar').addEventListener('click',e=>{const b=e.target.closest('[data-kv]');if(!b)return;kv=+b.dataset.kv;renderKey();});
+$('#bVerify').addEventListener('click',verify);
+$('#bUnlock').addEventListener('click',()=>{S=null;try{localStorage.removeItem(KEY);}catch(_){}$('#fName').value='';$('#fGroup').value='';$('#tPanel').classList.add('hidden');$('#tLogin').classList.remove('hidden');$('#tPass').value='';show('vStart');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!S.done){S.leaves=(S.leaves||0)+1;save();}});
+applyUI();
+if(S&&S.done)showResult();else if(S&&!S.done){if(Date.now()>=S.deadline){QS=buildVariant(S.v);finish(true);}else openTest();}else show('vStart');
+window.__kr={buildVariant,buildDocx,calc,get S(){return S;}};
+</script>
+</body>
+</html>
