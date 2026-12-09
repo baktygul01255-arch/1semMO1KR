@@ -32,6 +32,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--accent-soft);bor
 .top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.15rem;padding:6px 12px;border-radius:10px;background:var(--accent-soft)}
 .timer.low{background:var(--bad-soft);color:var(--bad)}
+.leaves{font-weight:800;font-size:.9rem;padding:6px 10px;border-radius:10px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}.leaves.bad{background:var(--bad-soft);color:var(--bad)}
 .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:8px}
 .grid button{font:inherit;font-weight:700;font-size:.9rem;padding:7px 0;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .grid button.done{background:var(--accent-soft);border-color:var(--accent)}
@@ -94,7 +95,7 @@ ol.steps{padding-left:1.2em;line-height:1.7}
     <div class="top">
       <div class="row" style="justify-content:space-between">
         <div class="small"><b id="tWho"></b> · <span id="tVar"></span></div>
-        <div class="timer" id="tTimer">45:00</div>
+        <div class="row" style="gap:8px"><div class="leaves" id="tLeaves"></div><div class="timer" id="tTimer">45:00</div></div>
       </div>
       <div class="grid" id="tGrid"></div>
     </div>
@@ -104,6 +105,7 @@ ol.steps{padding-left:1.2em;line-height:1.7}
       <div class="opts" id="qOpts"></div>
       <div class="nav"><button class="btn ghost" id="bPrev" data-i="prev"></button><button class="btn" id="bNext" data-i="next"></button></div>
     </div>
+    <div class="status bad hidden" id="leaveWarn"></div>
     <div class="status warn hidden" id="finWarn"></div>
     <button class="btn wide ghost" id="bFinish" data-i="finish"></button>
   </section>
@@ -118,6 +120,7 @@ ol.steps{padding-left:1.2em;line-height:1.7}
         <div><div class="muted small" data-i="grade"></div><div class="big" id="rGrade"></div></div>
         <div><div class="muted small" data-i="timeUsed"></div><div class="big" id="rTime" style="font-size:1.6rem"></div></div>
       </div>
+      <div class="status" id="rLeaves"></div>
       <div class="status hidden" id="sendMsg"></div>
       <div style="display:grid;gap:10px;margin-top:6px">
         <button class="btn wide" id="bSave">📄 <span data-i="save"></span></button>
@@ -157,6 +160,7 @@ ol.steps{padding-left:1.2em;line-height:1.7}
 /* ================== настройки ================== */
 const DURATION_MIN=45, NQ=20, TEACHER_PASS='MO-2026', SALT='kr-mo-2026';
 const GSCALE=[[95,'A','4,00',5],[90,'A−','3,67',5],[85,'B+','3,33',4],[80,'B','3,00',4],[75,'B−','2,67',4],[70,'C+','2,33',4],[65,'C','2,00',3],[60,'C−','1,67',3],[55,'D+','1,33',3],[50,'D','1,00',3],[0,'F','0,00',2]];
+const normPass=x=>String(x).trim().toUpperCase().replace(/\s+/g,'').replace(/[‐‑‒–—−_]/g,'-').replace(/[МОАВЕКНРСТХ]/g,c=>'MOABEKHPCTX'['МОАВЕКНРСТХ'.indexOf(c)]);
 const GRADE=p=>{const g=GSCALE.find(x=>p>=x[0]);return{l:g[1],d:g[2],t:g[3]};};
 const TRAD=t=>({5:L('отлично','өте жақсы'),4:L('хорошо','жақсы'),3:L('удовлетворительно','қанағаттанарлық'),2:L('неудовлетворительно','қанағаттанарлықсыз')})[t];
 const gstr=g=>`${g.l} (${g.d}) — ${TRAD(g.t)}`;
@@ -269,7 +273,12 @@ function show(id){['vStart','vTest','vRes','vTeach'].forEach(x=>$('#'+x).classLi
 function startTest(){const name=$('#fName').value.trim().replace(/\s+/g,' '),group=$('#fGroup').value.trim(),v=+$('#fVar').value;const m=$('#startMsg');
   if(name.length<3||!group){m.textContent=L('Введите фамилию, имя и группу.','Тегіңізді, атыңызды және тобыңызды енгізіңіз.');m.classList.remove('hidden');return;}
   S={name,group,v,ans:Array(NQ).fill(-1),start:Date.now(),deadline:Date.now()+DURATION_MIN*60000,leaves:0,done:false};save();openTest();}
-function openTest(){QS=buildVariant(S.v);cur=0;show('vTest');$('#tWho').textContent=S.name;renderQ();clearInterval(tick);tick=setInterval(updTimer,500);updTimer();}
+function goAway(){if(!S||S.done||S.awayAt)return;S.leaves=(S.leaves||0)+1;S.awayAt=Date.now();S.log=S.log||[];S.log.push([Date.now(),0]);save();}
+function comeBack(){if(!S||S.done||!S.awayAt)return;const d=Math.max(0,Math.min(Date.now(),S.deadline)-S.awayAt);S.awayMs=(S.awayMs||0)+d;if(S.log&&S.log.length)S.log[S.log.length-1][1]=d;S.awayAt=0;save();showLeaves(true);}
+function leavesTxt(){const n=S.leaves||0;return n?L(`Выходов из теста: ${n} (вне теста ${fmtT(S.awayMs||0)})`,`Тесттен шығулар: ${n} (тесттен тыс ${fmtT(S.awayMs||0)})`):L('Выходов из теста: 0','Тесттен шығулар: 0');}
+function showLeaves(alert){const n=S.leaves||0;const b=$('#tLeaves');b.textContent=L('Выходы: ','Шығу: ')+n;b.classList.toggle('bad',n>0);
+  const w=$('#leaveWarn');if(alert&&n>0){w.textContent=L(`Вы выходили из теста (закрывали окно или переключались на другое приложение). Количество выходов: ${n}. Это записывается в отчёт преподавателю.`,`Сіз тесттен шықтыңыз (терезені жаптыңыз немесе басқа қосымшаға ауыстыңыз). Шығулар саны: ${n}. Бұл оқытушыға есепке жазылады.`);w.classList.remove('hidden');}}
+function openTest(){QS=buildVariant(S.v);cur=0;show('vTest');$('#tWho').textContent=S.name;renderQ();clearInterval(tick);tick=setInterval(updTimer,500);updTimer();comeBack();showLeaves((S.leaves||0)>0);}
 function updTimer(){const left=Math.max(0,S.deadline-Date.now());const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);const t=$('#tTimer');t.textContent=`${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('low',left<5*60000);if(left<=0)finish(true);}
 function renderQ(){const q=QS[cur],let_=LET();$('#tVar').textContent=L('Вариант ','Нұсқа ')+S.v;$('#qNum').textContent=L('Задание ','Тапсырма ')+(cur+1)+' / '+NQ;$('#qTopic').textContent=TOP()[q.topic];
   $('#qText').innerHTML=q.q;$('#qOpts').innerHTML=q.opts.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="${S.ans[cur]===j}"><span class="k">${let_[j]}</span><span>${o}</span></button>`).join('');
@@ -279,14 +288,14 @@ function renderQ(){const q=QS[cur],let_=LET();$('#tVar').textContent=L('Вари
 function rebuild(){if(S&&!S.done&&!$('#vTest').classList.contains('hidden')){QS=buildVariant(S.v);renderQ();}if(S&&S.done&&!$('#vRes').classList.contains('hidden'))showResult();}
 let warned=false;
 function finish(auto){if(!S||S.done)return;const empty=S.ans.filter(a=>a<0).length;if(!auto&&empty&&!warned){warned=true;const w=$('#finWarn');w.textContent=L(`Без ответа осталось заданий: ${empty}. Нажмите «Завершить» ещё раз, чтобы закончить.`,`Жауапсыз қалған тапсырмалар: ${empty}. Аяқтау үшін «Аяқтау» батырмасын тағы басыңыз.`);w.classList.remove('hidden');w.scrollIntoView({block:'center'});return;}
-  clearInterval(tick);S.done=true;S.end=Math.min(Date.now(),S.deadline);S.auto=!!auto;save();showResult();}
+  clearInterval(tick);comeBack();S.done=true;S.end=Math.min(Date.now(),S.deadline);S.auto=!!auto;save();showResult();}
 function calc(){QS=buildVariant(S.v);const ok=S.ans.map((a,i)=>a===QS[i].ans);const n=ok.filter(Boolean).length;const pct=Math.round(n/NQ*100);return{ok,n,pct,grade:GRADE(pct)};}
 function hashCode(str){let h=5381;for(const ch of str)h=((h*33)^ch.codePointAt(0))>>>0;return h.toString(36).toUpperCase().padStart(7,'0').slice(-7);}
-const ansLine=()=>`В${S.v}: `+S.ans.map((a,i)=>(i+1)+(a<0?'—':['А','Б','В','Г'][a])).join(' ');
+const ansLine=()=>`В${S.v}: `+S.ans.map((a,i)=>(i+1)+(a<0?'—':['А','Б','В','Г'][a])).join(' ')+` | выходы: ${S.leaves||0}`;
 const codeFor=(name,group,line)=>hashCode(name.toLowerCase()+'|'+group.toLowerCase()+'|'+line+'|'+SALT);
 const fmtT=ms=>{const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return `${m} ${L('мин','мин')} ${s} ${L('с','с')}`;};
 const dt=t=>{const d=new Date(t);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});};
-function showResult(){const r=calc();show('vRes');$('#rName').textContent=`${S.name}, ${S.group}`;$('#rScore').textContent=`${r.n} / ${NQ}`;$('#rGrade').innerHTML=esc(r.grade.l)+`<div class="small muted" style="font-weight:600">${r.grade.d} · ${esc(TRAD(r.grade.t))}</div>`;$('#rTime').textContent=fmtT(S.end-S.start);
+function showResult(){const r=calc();show('vRes');$('#rName').textContent=`${S.name}, ${S.group}`;$('#rScore').textContent=`${r.n} / ${NQ}`;$('#rGrade').innerHTML=esc(r.grade.l)+`<div class="small muted" style="font-weight:600">${r.grade.d} · ${esc(TRAD(r.grade.t))}</div>`;$('#rTime').textContent=fmtT(S.end-S.start);const rl=$('#rLeaves');rl.textContent=leavesTxt();rl.className='status '+((S.leaves||0)?'bad':'ok');
   $('#howSend').innerHTML=[L('Нажмите «Сохранить отчёт Word» — файл появится в «Загрузках» (на iPhone — в приложении «Файлы»).','«Word есебін сақтау» батырмасын басыңыз — файл «Жүктеулер» қалтасында пайда болады (iPhone-да — «Файлдар» қосымшасында).'),L('Откройте WhatsApp/Telegram, чат с преподавателем → скрепка 📎 → «Документ» → выберите файл.','WhatsApp/Telegram-да оқытушымен чатты ашыңыз → қыстырғыш 📎 → «Құжат» → файлды таңдаңыз.'),L('Если файл не сохраняется — нажмите «Скопировать результат текстом» и вставьте текст в чат.','Файл сақталмаса — «Нәтижені мәтінмен көшіру» батырмасын басып, мәтінді чатқа қойыңыз.')].map(x=>`<li>${x}</li>`).join('');
   const let_=['А','Б','В','Г'];$('#rTable').innerHTML=`<tr><th>№</th><th>${L('Тема','Тақырып')}</th><th>${L('Ответ','Жауап')}</th><th>${L('Итог','Нәтиже')}</th></tr>`+QS.map((q,i)=>`<tr><td>${i+1}</td><td>${esc(TOP()[q.topic])}</td><td>${S.ans[i]<0?'—':let_[S.ans[i]]}</td><td class="${r.ok[i]?'y':'n'}">${r.ok[i]?'✓':'✗'}</td></tr>`).join('');
   $('#bShare').classList.toggle('hidden',!canShareFiles());}
@@ -314,7 +323,7 @@ function buildDocx(){const r=calc();const let_=['А','Б','В','Г'];const line=
   const head=[ '№',L('Тема','Тақырып'),L('Задание','Тапсырма'),L('Ответ студента','Студент жауабы'),L('Результат','Нәтиже')];
   let rows=`<w:tr><w:trPr><w:tblHeader/></w:trPr>${head.map((h,i)=>cell(h,W[i],{b:1,center:1,fill:'D9E2F3',sz:22})).join('')}</w:tr>`;
   QS.forEach((q,i)=>{const a=S.ans[i];rows+=`<w:tr>${cell(String(i+1),W[0],{center:1,sz:22})}${cell(TOP()[q.topic],W[1],{sz:20})}${cell(q.q,W[2],{sz:20})}${cell(a<0?L('нет ответа','жауап жоқ'):let_[a]+') '+q.opts[a],W[3],{sz:20})}${cell(r.ok[i]?L('верно','дұрыс'):L('неверно','қате'),W[4],{center:1,b:1,sz:20,color:r.ok[i]?'157A43':'B42318'})}</w:tr>`;});
-  const info=[[L('Студент','Студент'),S.name],[L('Группа','Топ'),S.group],[L('Вариант','Нұсқа'),String(S.v)],[L('Начало','Басталуы'),dt(S.start)],[L('Окончание','Аяқталуы'),dt(S.end)+(S.auto?L(' (время истекло)',' (уақыт бітті)'):'')],[L('Затрачено времени','Жұмсалған уақыт'),fmtT(S.end-S.start)],[L('Выходов из теста','Тесттен шығулар'),String(S.leaves||0)],[L('Правильных ответов','Дұрыс жауаптар'),`${r.n} ${L('из','/')} ${NQ} (${r.pct} %)`],[L('Оценка','Баға'),gstr(r.grade)]];
+  const info=[[L('Студент','Студент'),S.name],[L('Группа','Топ'),S.group],[L('Вариант','Нұсқа'),String(S.v)],[L('Начало','Басталуы'),dt(S.start)],[L('Окончание','Аяқталуы'),dt(S.end)+(S.auto?L(' (время истекло)',' (уақыт бітті)'):'')],[L('Затрачено времени','Жұмсалған уақыт'),fmtT(S.end-S.start)],[L('Выходов из теста (закрывал окно / переключался)','Тесттен шығулар (терезені жапты / ауысты)'),String(S.leaves||0)+((S.leaves||0)?L(`; вне теста ${fmtT(S.awayMs||0)}; время выходов: `,`; тесттен тыс ${fmtT(S.awayMs||0)}; шығу уақыттары: `)+(S.log||[]).map(([t,d])=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' ('+fmtT(d)+')').join(', '):'')],[L('Правильных ответов','Дұрыс жауаптар'),`${r.n} ${L('из','/')} ${NQ} (${r.pct} %)`],[L('Оценка','Баға'),gstr(r.grade)]];
   const iw=[3200,6200];let itab=info.map(([k,v])=>`<w:tr>${cell(k,iw[0],{b:1,sz:22,fill:'F2F4F8'})}${cell(esc(v),iw[1],{sz:22,b:k===L('Оценка','Баға')})}</w:tr>`).join('');
   const body=para(L('Семестровая контрольная работа по математике','Математикадан семестрлік бақылау жұмысы'),{b:1,sz:30,center:1,after:60})+para(L('Отделение МО','МО бөлімі'),{center:1,sz:24,after:200})
    +`<w:tbl><w:tblPr><w:tblW w:w="9400" w:type="dxa"/>${B}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${iw.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${itab}</w:tbl>`
@@ -344,8 +353,8 @@ function renderKey(){$('#keyVar').innerHTML=[1,2,3,4].map(v=>`<button data-kv="$
   $('#keyTable').innerHTML=`<tr><th>№</th><th>${L('Задание','Тапсырма')}</th><th>${L('Ответ','Жауап')}</th></tr>`+Q2.map((q,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${q.q}</td><td><b>${['А','Б','В','Г'][q.ans]}</b>) ${q.opts[q.ans]}</td></tr>`).join('');}
 function verify(){const name=$('#vName').value.trim().replace(/\s+/g,' '),group=$('#vGroup').value.trim(),line=$('#vLine').value.trim().replace(/\s+/g,' ');const m=line.match(/^В(\d):\s*(.*)$/);const box=$('#vRes2');
   if(!m){box.innerHTML=`<div class="status bad">${L('Строка должна начинаться с «В1:», «В2:» …','Жол «В1:», «В2:» … деп басталуы керек')}</div>`;return;}
-  const v=+m[1],Q2=buildVariant(v);const picks=Array(NQ).fill(-1);m[2].split(' ').forEach(tok=>{const t=tok.match(/^(\d+)(.)$/);if(t){const i=+t[1]-1,c='АБВГ'.indexOf(t[2]);if(i>=0&&i<NQ)picks[i]=c;}});
-  const n=picks.filter((p,i)=>p===Q2[i].ans).length,pct=Math.round(n/NQ*100);box.innerHTML=`<div class="status ok">${L('Правильных','Дұрыс')}: ${n}/${NQ} (${pct} %), ${L('оценка','баға')} ${gstr(GRADE(pct))}<br>${L('Контрольный код должен быть','Бақылау коды мынадай болуы керек')}: <b>${codeFor(name,group,`В${v}: `+m[2])}</b></div>`;}
+  const v=+m[1],Q2=buildVariant(v);const picks=Array(NQ).fill(-1);m[2].split('|')[0].trim().split(' ').forEach(tok=>{const t=tok.match(/^(\d+)(.)$/);if(t){const i=+t[1]-1,c='АБВГ'.indexOf(t[2]);if(i>=0&&i<NQ)picks[i]=c;}});
+  const n=picks.filter((p,i)=>p===Q2[i].ans).length,pct=Math.round(n/NQ*100);const lv=(m[2].match(/выходы:\s*(\d+)/)||[])[1];box.innerHTML=`<div class="status ok">${L('Правильных','Дұрыс')}: ${n}/${NQ} (${pct} %), ${L('оценка','баға')} ${gstr(GRADE(pct))}<br>${L('Выходов из теста','Тесттен шығулар')}: <b>${lv===undefined?'—':lv}</b><br>${L('Контрольный код должен быть','Бақылау коды мынадай болуы керек')}: <b>${codeFor(name,group,`В${v}: `+m[2])}</b></div>`;}
 
 /* ================== события ================== */
 $('#langSw').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;LANG=b.dataset.l;try{localStorage.setItem('kr-lang',LANG);}catch(_){}applyUI();rebuild();if(!$('#vTeach').classList.contains('hidden')&&!$('#tPanel').classList.contains('hidden'))renderKey();});
@@ -360,11 +369,12 @@ $('#bFinish').addEventListener('click',()=>finish(false));
 $('#bSave').addEventListener('click',saveDocx);$('#bShare').addEventListener('click',shareDocx);$('#bCopy').addEventListener('click',copyText);
 $('#bTeacher').addEventListener('click',()=>{show('vTeach');});$('#bBack').addEventListener('click',()=>{if(S&&S.done)showResult();else if(S&&!S.done)openTest();else show('vStart');});
 $('#bNew').addEventListener('click',()=>{show('vTeach');$('#unlockBox').classList.remove('hidden');});
-$('#bLogin').addEventListener('click',()=>{if($('#tPass').value.trim()===TEACHER_PASS){$('#tLogin').classList.add('hidden');$('#tPanel').classList.remove('hidden');renderKey();if(S&&S.done)$('#unlockBox').classList.remove('hidden');}else{const m=$('#tPassMsg');m.textContent=L('Неверный пароль','Құпиясөз қате');m.classList.remove('hidden');}});
+$('#bLogin').addEventListener('click',()=>{if(normPass($('#tPass').value)===normPass(TEACHER_PASS)){$('#tLogin').classList.add('hidden');$('#tPanel').classList.remove('hidden');renderKey();if(S&&S.done)$('#unlockBox').classList.remove('hidden');}else{const m=$('#tPassMsg');m.textContent=L('Неверный пароль','Құпиясөз қате');m.classList.remove('hidden');}});
 $('#keyVar').addEventListener('click',e=>{const b=e.target.closest('[data-kv]');if(!b)return;kv=+b.dataset.kv;renderKey();});
 $('#bVerify').addEventListener('click',verify);
 $('#bUnlock').addEventListener('click',()=>{S=null;try{localStorage.removeItem(KEY);}catch(_){}$('#fName').value='';$('#fGroup').value='';$('#tPanel').classList.add('hidden');$('#tLogin').classList.remove('hidden');$('#tPass').value='';show('vStart');});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!S.done){S.leaves=(S.leaves||0)+1;save();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)goAway();else comeBack();});
+addEventListener('pagehide',goAway);addEventListener('pageshow',comeBack);
 applyUI();
 if(S&&S.done)showResult();else if(S&&!S.done){if(Date.now()>=S.deadline){QS=buildVariant(S.v);finish(true);}else openTest();}else show('vStart');
 window.__kr={buildVariant,buildDocx,calc,get S(){return S;}};
